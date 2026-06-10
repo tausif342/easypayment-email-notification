@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund Notification</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f4f5f7; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .card { background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .header { background: #7c3aed; padding: 32px 24px; text-align: center; }
+    .header h1 { color: #ffffff; margin: 0; font-size: 24px; font-weight: 600; }
+    .refund-icon { width: 64px; height: 64px; background: rgba(255,255,255,0.2); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 32px; }
+    .body { padding: 32px 24px; }
+    .greeting { font-size: 18px; color: #1a1a2e; margin-bottom: 16px; }
+    .message { font-size: 15px; color: #4a4a68; line-height: 1.6; margin-bottom: 24px; }
+    .refund-box { background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 16px; border-radius: 0 8px 8px 0; margin-bottom: 24px; }
+    .refund-box p { margin: 0; color: #5b21b6; font-size: 14px; line-height: 1.6; }
+    .details-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    .details-table tr { border-bottom: 1px solid #f0f0f5; }
+    .details-table td { padding: 12px 0; font-size: 14px; }
+    .details-table .label { color: #6b7280; width: 40%; }
+    .details-table .value { color: #1a1a2e; font-weight: 500; }
+    .refund-amount-row { background: #f5f3ff; }
+    .refund-amount-row .value { color: #7c3aed; font-size: 20px; font-weight: 700; }
+    .timeline { background: #f9fafb; border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+    .timeline p { margin: 4px 0; font-size: 13px; color: #6b7280; }
+    .footer { background: #f9fafb; padding: 20px 24px; text-align: center; }
+    .footer p { margin: 4px 0; font-size: 12px; color: #9ca3af; }
+    .footer a { color: #7c3aed; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="refund-icon">↩</div>
+        <h1>Refund Processed</h1>
+      </div>
+      <div class="body">
+        <p class="greeting">Hello {{customerName}},</p>
+        <p class="message">A refund has been processed for your transaction. Please find the details below:</p>
+        <div class="refund-box">
+          <p><strong>Refund Amount:</strong> {{formatCurrency refundAmount currency}}</p>
+          {{#if refundReference}}
+          <p><strong>Refund Reference:</strong> {{refundReference}}</p>
+          {{/if}}
+        </div>
+        <table class="details-table">
+          <tr>
+            <td class="label">Original Transaction</td>
+            <td class="value">{{transactionId}}</td>
+          </tr>
+          {{#if orderId}}
+          <tr>
+            <td class="label">Order ID</td>
+            <td class="value">{{orderId}}</td>
+          </tr>
+          {{/if}}
+          <tr>
+            <td class="label">Original Amount</td>
+            <td class="value">{{formatCurrency amount currency}}</td>
+          </tr>
+          <tr class="refund-amount-row">
+            <td class="label">Refund Amount</td>
+            <td class="value">{{formatCurrency refundAmount currency}}</td>
+          </tr>
+          {{#if paymentMethod}}
+          <tr>
+            <td class="label">Refund Method</td>
+            <td class="value">{{paymentMethod}}</td>
+          </tr>
+          {{/if}}
+        </table>
+        <div class="timeline">
+          <p><strong>📅 Refund Timeline:</strong></p>
+          <p>• The refund has been initiated and sent to your payment provider.</p>
+          <p>• It may take 3-7 business days for the refund to appear on your statement.</p>
+          <p>• Some banks may take up to 14 business days.</p>
+        </div>
+      </div>
+      <div class="footer">
+        {{#if merchantName}}
+        <p><strong>{{merchantName}}</strong></p>
+        {{/if}}
+        {{#if supportEmail}}
+        <p>Questions about your refund? Contact us at <a href="mailto:{{supportEmail}}">{{supportEmail}}</a></p>
+        {{/if}}
+        {{#if supportPhone}}
+        <p>Or call: {{supportPhone}}</p>
+        {{/if}}
+        <p style="margin-top: 12px;">Powered by <a href="https://easypayment.com">Easy Payment</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

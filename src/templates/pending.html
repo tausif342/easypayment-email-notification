@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Pending</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f4f5f7; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .card { background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .header { background: #d97706; padding: 32px 24px; text-align: center; }
+    .header h1 { color: #ffffff; margin: 0; font-size: 24px; font-weight: 600; }
+    .pending-icon { width: 64px; height: 64px; background: rgba(255,255,255,0.2); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 32px; }
+    .body { padding: 32px 24px; }
+    .greeting { font-size: 18px; color: #1a1a2e; margin-bottom: 16px; }
+    .message { font-size: 15px; color: #4a4a68; line-height: 1.6; margin-bottom: 24px; }
+    .notice-box { background: #fffbeb; border-left: 4px solid #d97706; padding: 16px; border-radius: 0 8px 8px 0; margin-bottom: 24px; }
+    .notice-box p { margin: 0; color: #92400e; font-size: 14px; line-height: 1.6; }
+    .details-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    .details-table tr { border-bottom: 1px solid #f0f0f5; }
+    .details-table td { padding: 12px 0; font-size: 14px; }
+    .details-table .label { color: #6b7280; width: 40%; }
+    .details-table .value { color: #1a1a2e; font-weight: 500; }
+    .status-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+    .footer { background: #f9fafb; padding: 20px 24px; text-align: center; }
+    .footer p { margin: 4px 0; font-size: 12px; color: #9ca3af; }
+    .footer a { color: #d97706; text-decoration: none; }
+    .btn { display: inline-block; background: #d97706; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 500; font-size: 14px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="pending-icon">⏳</div>
+        <h1>Payment Pending</h1>
+      </div>
+      <div class="body">
+        <p class="greeting">Hello {{customerName}},</p>
+        <p class="message">Your payment is currently being processed. You'll receive another notification once the payment is confirmed.</p>
+        <div class="notice-box">
+          <p><strong>⏳ Status:</strong> Your payment is awaiting confirmation from the payment provider. This usually takes a few minutes but can take up to 24 hours depending on the payment method.</p>
+        </div>
+        <table class="details-table">
+          <tr>
+            <td class="label">Transaction ID</td>
+            <td class="value">{{transactionId}}</td>
+          </tr>
+          {{#if orderId}}
+          <tr>
+            <td class="label">Order ID</td>
+            <td class="value">{{orderId}}</td>
+          </tr>
+          {{/if}}
+          <tr>
+            <td class="label">Amount</td>
+            <td class="value">{{formatCurrency amount currency}}</td>
+          </tr>
+          <tr>
+            <td class="label">Status</td>
+            <td class="value"><span class="status-badge">Pending</span></td>
+          </tr>
+          {{#if paymentMethod}}
+          <tr>
+            <td class="label">Payment Method</td>
+            <td class="value">{{paymentMethod}}</td>
+          </tr>
+          {{/if}}
+          {{#if paymentDate}}
+          <tr>
+            <td class="label">Initiated On</td>
+            <td class="value">{{formatDate paymentDate "time"}}</td>
+          </tr>
+          {{/if}}
+        </table>
+        {{#if websiteUrl}}
+        <div style="text-align: center;">
+          <a href="{{websiteUrl}}" class="btn">Check Payment Status</a>
+        </div>
+        {{/if}}
+      </div>
+      <div class="footer">
+        {{#if merchantName}}
+        <p><strong>{{merchantName}}</strong></p>
+        {{/if}}
+        {{#if supportEmail}}
+        <p>Need help? Contact us at <a href="mailto:{{supportEmail}}">{{supportEmail}}</a></p>
+        {{/if}}
+        {{#if supportPhone}}
+        <p>Or call: {{supportPhone}}</p>
+        {{/if}}
+        <p style="margin-top: 12px;">Powered by <a href="https://easypayment.com">Easy Payment</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
